@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "939904300798",
+    "project_id": "attenzone-2b8e7",
+    "storage_bucket": "attenzone-2b8e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:939904300798:android:21397a086a53d622ea97af",
+        "android_client_info": {
+          "package_name": "com.example.attendzone_bc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJFIj58VDHWcia_SLS3tRZj28YxTVfOXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:939904300798:android:ea0e4f944bf6fac0ea97af",
+        "android_client_info": {
+          "package_name": "com.example.attendzone_new"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJFIj58VDHWcia_SLS3tRZj28YxTVfOXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
