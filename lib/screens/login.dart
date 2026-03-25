@@ -17,9 +17,6 @@ import '../auth/FDF.dart';
 import '../auth/person.dart';
 import '../models/attendance_model.dart';
 
-TextEditingController usr = TextEditingController();
-TextEditingController pass = TextEditingController();
-TextEditingController usrid = TextEditingController();
 double attendancePercentage = 0;
 int attendancePercent = 0;
 
@@ -47,6 +44,9 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
+  final TextEditingController _userIdController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
   List<AttendanceEntry> _attendanceData = [];
   bool _isLoading = true;
   late final DateTime _selectedDate = DateTime.now();
@@ -60,7 +60,7 @@ class _LoginState extends State<Login> {
       });
     }
     try {
-      _attendanceData = await ApiService().fetchAttendanceData(usrid.text);
+      _attendanceData = await ApiService().fetchAttendanceData(_userIdController.text);
       if (mounted) {
         await _calculateTotalHoursandattendance(); // Await the calculation
       }
@@ -139,9 +139,9 @@ class _LoginState extends State<Login> {
 
   @override
   void dispose() {
-    usr.dispose();
-    pass.dispose();
-    usrid.dispose();
+    _userIdController.dispose();
+    _passwordController.dispose();
+    
     super.dispose();
   }
 
@@ -232,7 +232,7 @@ class _LoginState extends State<Login> {
                   ),
                   const SizedBox(height: ESizes.spaceBtwInputFields),
                   TextField(
-                    controller: usrid,
+                    controller: _userIdController,
                     style: GoogleFonts.poppins(color: Colors.black),
                     decoration: InputDecoration(
                       prefixIcon: const Icon(
@@ -252,7 +252,7 @@ class _LoginState extends State<Login> {
                   ),
                   const SizedBox(height: ESizes.spaceBtwInputFields),
                   TextField(
-                    controller: pass,
+                    controller: _passwordController,
                     style: GoogleFonts.poppins(color: Colors.black),
                     obscureText: isObscure,
                     decoration: InputDecoration(
@@ -317,13 +317,13 @@ class _LoginState extends State<Login> {
                         );
 
                         // Validate user inputs
-                        if (usrid.text.isEmpty) {
+                        if (_userIdController.text.isEmpty) {
                           Navigator.of(context).pop();
                           EHelperFunctions.showSnackBar(context, usridEM);
                           return;
                         }
 
-                        if (pass.text.isEmpty) {
+                        if (_passwordController.text.isEmpty) {
                           Navigator.of(context).pop(); // Dismiss the dialog
                           EHelperFunctions.showSnackBar(context, passEM);
                           return;
@@ -342,7 +342,7 @@ class _LoginState extends State<Login> {
                         }
 
                         // Perform login
-                        bool login = await Api().login(usrid.text, pass.text);
+                        bool login = await Api().login(_userIdController.text, _passwordController.text);
                         if (login) {
                           print('successful');
                           await _fetchDataForUser();
@@ -353,7 +353,7 @@ class _LoginState extends State<Login> {
 
                           // Check user existence and handle accordingly
                           bool isExist = await Atten().checkUserIdExists(
-                            usrid.text.toString(),
+                            _userIdController.text.toString(),
                           );
                           Navigator.of(context).pop(); // Dismiss the dialog
 
@@ -368,7 +368,7 @@ class _LoginState extends State<Login> {
                               FocusScope.of(context).unfocus();
                               EFullScreenLoader.stopLoading(context);
                               setState(() {
-                                pass.clear(); // Clear the password field
+                                _passwordController.clear(); // Clear the password field
                               });
                               // FocusScope.of(context).unfocus(); // Ensure keyboard is dismissed
                               context.go('/home');

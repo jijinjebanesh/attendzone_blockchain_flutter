@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:attendzone_bc/Api/Api.dart';
+import 'package:attendzone_bc/auth/face_attendance_verifier.dart';
 import 'package:attendzone_bc/helper_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -349,6 +350,12 @@ class _MyHomePageState extends State<MyHomePage> {
       if (_isStudent) {
         // For students: use autoMarkAttendanceStudents
         if (!_isCheckedIn) {
+          final verified = await FaceAttendanceVerifier.verify(
+            context: context,
+            actionLabel: 'check in',
+          );
+          if (!verified) return;
+
           bool checkInResult = await _attendanceApi
               .autoMarkAttendanceStudents(context);
           setState(() {
@@ -374,6 +381,12 @@ class _MyHomePageState extends State<MyHomePage> {
       } else {
         // For employees: use employeCheckIn
         if (!_isCheckedIn) {
+          final verified = await FaceAttendanceVerifier.verify(
+            context: context,
+            actionLabel: 'check in',
+          );
+          if (!verified) return;
+
           bool checkInResult = await AttendanceApi().employecheckIn();
           setState(() {
             _isCheckedIn = checkInResult;
@@ -390,6 +403,12 @@ class _MyHomePageState extends State<MyHomePage> {
           );
         } else {
           // Check Out
+          final verified = await FaceAttendanceVerifier.verify(
+            context: context,
+            actionLabel: 'check out',
+          );
+          if (!verified) return;
+
           await _attenApi.updateTimeOut(userId, date, timeNow);
           setState(() {
             _isCheckedIn = false;

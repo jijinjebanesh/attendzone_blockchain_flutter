@@ -35,7 +35,7 @@ void main() async {
   // print("FCM Token: $FCMToken");
 
   // Load environment variables
-  await dotenv.load(fileName: '.env');
+  // await dotenv.load(fileName: '.env');
   await SharedPrefs().init();
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final String? token = prefs.getString('token');

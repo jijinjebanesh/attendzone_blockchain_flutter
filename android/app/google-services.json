@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:939904300798:android:21397a086a53d622ea97af",
         "android_client_info": {
-          "package_name": "com.example.attendzone_bc"
+          "package_name": "com.kbyai.facerecognition_flutter"
         }
       },
       "oauth_client": [],
@@ -28,7 +28,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:939904300798:android:ea0e4f944bf6fac0ea97af",
         "android_client_info": {
-          "package_name": "com.example.attendzone_new"
+          "package_name": "com.kbyai.facerecognition_flutter"
         }
       },
       "oauth_client": [],

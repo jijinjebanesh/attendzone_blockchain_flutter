@@ -1,5 +1,6 @@
 import 'package:attendzone_bc/api/taskApi.dart';
 import 'package:attendzone_bc/api/Api.dart';
+import 'package:attendzone_bc/auth/face_attendance_verifier.dart';
 import 'package:attendzone_bc/models/task_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -191,6 +192,12 @@ class _EmployeeDashboardState extends State<EmployeeDashboard> {
         );
         return;
       }
+
+      final verified = await FaceAttendanceVerifier.verify(
+        context: context,
+        actionLabel: !_isCheckedIn ? 'check in' : 'check out',
+      );
+      if (!verified) return;
 
       if (!_isCheckedIn) {
         // Guard check-in if already present for today.
